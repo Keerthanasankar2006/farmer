@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmAssist Pro - Farmer's Digital Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #757575;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1932&q=80') no-repeat center center/cover;
+        }
+
+        .login-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e68900;
+        }
+
+        .language-selector {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background-color: var(--light);
+        }
+
+        .header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            padding: 30px 0;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Chatbot Styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background-color: #f0f0f0;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            background-color: white;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .chat-input button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quick-action-btn {
+            background-color: #e8f5e9;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .quick-action-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Loan Options */
+        .loan-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .loan-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eee;
+            position: relative;
+        }
+
+        .loan-type {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .edit-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .edit-btn:hover {
+            color: var(--primary);
+        }
+
+        /* Weather Cards */
+        .weather-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .weather-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Customer Cards */
+        .customer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .customer-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+        }
+
+        .customer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--gray);
+        }
+
+        /* Nutrition Cards */
+        .nutrition-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .nutrition-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        /* Disease Detection */
+        .disease-detection {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 40px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background-color: #f9f9f9;
+        }
+
+        .upload-icon {
+            font-size: 50px;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .add-new-section {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: var(--gray);
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .login-box {
+                padding: 30px 20px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+
+            .nav-tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="logo">
+                <h1>FarmAssist Pro</h1>
+                <p>Your Digital Farming Assistant</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="ta">தமிழ்</button>
+                <button class="lang-btn" data-lang="hi">हिन्दी</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <h1>FarmAssist Pro</h1>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">JS</div>
+                        <div>
+                            <div class="user-name">John Smith</div>
+                            <div class="user-role">Farmer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="container">
+                <div class="nav-tab active" data-tab="ai-assistant">AI Assistant</div>
+                <div class="nav-tab" data-tab="loan-options">Loan Options</div>
+                <div class="nav-tab" data-tab="expenditure">Expenditure & Profit</div>
+                <div class="nav-tab" data-tab="weather">Weather Prediction</div>
+                <div class="nav-tab" data-tab="customers">Customers</div>
+                <div class="nav-tab" data-tab="nutrition">Nutrition</div>
+                <div class="nav-tab" data-tab="disease">Disease Detection</div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="tab-content">
+                <!-- AI Assistant Tab -->
+                <div class="tab-pane active" id="ai-assistant">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">AI Farming Assistant</div>
+                        </div>
+                        <p>Ask me anything about farming - crop selection, water management, soil health, and more!</p>
+                        
+                        <div class="chat-container">
+                            <div class="chat-header">FarmAssist AI</div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message bot-message">
+                                    Hello! I'm your farming assistant. How can I help you today?
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="chatInput" placeholder="Type your question here...">
+                                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-actions">
+                            <div class="quick-action-btn" data-question="plant-recommendation">Best crops for my soil</div>
+                            <div class="quick-action-btn" data-question="water-management">Water management tips</div>
+                            <div class="quick-action-btn" data-question="growth-plan">Step-by-step growth plan</div>
+                            <div class="quick-action-btn" data-question="pest-control">Pest control methods</div>
+                            <div class="quick-action-btn" data-question="fertilizer">Fertilizer recommendations</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loan Options Tab -->
+                <div class="tab-pane" id="loan-options">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Loan Options for Farmers</div>
+                        </div>
+                        <p>Explore government and private bank loan options for various crops and farming equipment.</p>
+                        
+                        <div class="loan-options" id="loanOptionsContainer">
+                            <!-- Loan cards will be dynamically generated -->
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="crop-select">Select Crop for Loan Details</label>
+                            <select id="crop-select" class="form-control">
+                                <option value="">-- Select a crop --</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="corn">Corn</option>
+                                <option value="soybean">Soybean</option>
+                                <option value="cotton">Cotton</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expenditure & Profit Tab -->
+                <div class="tab-pane" id="expenditure">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Crop Expenditure & Profit Analysis</div>
+                        </div>
+                        <p>Calculate your expected expenses and profits for different crops.</p>
+                        
+                        <div class="form-group">
+                            <label for="crop-profit-select">Select Crop</label>
+                            <select id="crop-profit-select" class="form-control">
+                                <option value="">-- Select a crop --</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="corn">Corn</option>
+                                <option value="soybean">Soybean</option>
+                                <option value="cotton">Cotton</option>
+                            </select>
+                        </div>
+                        
+                        <div id="profit-chart" style="height: 300px; background-color: #f9f9f9; display: flex; align-items: center; justify-content: center; margin-top: 20px; border-radius: 8px;">
+                            <p>Select a crop to view expenditure and profit analysis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Prediction Tab -->
+                <div class="tab-pane" id="weather">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Weather Forecast for Your Region</div>
+                        </div>
+                        <p>7-day weather forecast to help plan your farming activities.</p>
+                        
+                        <div class="weather-cards">
+                            <div class="weather-card">
+                                <div class="weather-date">Today</div>
+                                <div class="weather-icon"><i class="fas fa-sun" style="color: #ff9800; font-size: 30px;"></i></div>
+                                <div class="weather-temp">28°C</div>
+                                <div class="weather-desc">Sunny</div>
+                            </div>
+                            
+                            <div class="weather-card">
+                                <div class="weather-date">Tomorrow</div>
+                                <div class="weather-icon"><i class="fas fa-cloud-sun" style="color: #ff9800; font-size: 30px;"></i></div>
+                                <div class="weather-temp">26°C</div>
+                                <div class="weather-desc">Partly Cloudy</div>
+                            </div>
+                            
+                            <div class="weather-card">
+                                <div class="weather-date">Day 3</div>
+                                <div class="weather-icon"><i class="fas fa-cloud" style="color: #757575; font-size: 30px;"></i></div>
+                                <div class="weather-temp">24°C</div>
+                                <div class="weather-desc">Cloudy</div>
+                            </div>
+                            
+                            <div class="weather-card">
+                                <div class="weather-date">Day 4</div>
+                                <div class="weather-icon"><i class="fas fa-cloud-rain" style="color: #2196f3; font-size: 30px;"></i></div>
+                                <div class="weather-temp">22°C</div>
+                                <div class="weather-desc">Light Rain</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 30px;">
+                            <h3>Weather Advisory</h3>
+                            <p>Based on the forecast, we recommend postponing pesticide application until after Day 4 when rain is expected to pass.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customers Tab -->
+                <div class="tab-pane" id="customers">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Customer Marketplace</div>
+                        </div>
+                        <p>Connect with buyers interested in your agricultural products.</p>
+                        
+                        <div class="customer-list" id="customerList">
+                            <!-- Customer cards will be dynamically generated -->
+                        </div>
+                        
+                        <div class="add-new-section">
+                            <h3>Add New Customer</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerName">Customer Name</label>
+                                    <input type="text" id="customerName" class="form-control" placeholder="e.g., Green Grocers Inc.">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerInterest">Interested In</label>
+                                    <input type="text" id="customerInterest" class="form-control" placeholder="e.g., Organic Vegetables">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerBudget">Budget Range (₹)</label>
+                                    <input type="text" id="customerBudget" class="form-control" placeholder="e.g., 5,00,000 - 10,00,000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerImage">Profile Image</label>
+                                    <input type="file" id="customerImage" class="form-control" accept="image/*">
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" id="addCustomerBtn">Add Customer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nutrition Tab -->
+                <div class="tab-pane" id="nutrition">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Crop Nutrition & Fertilizers</div>
+                        </div>
+                        <p>Information about fertilizers and nutrients for optimal crop growth.</p>
+                        
+                        <div class="nutrition-list" id="nutritionList">
+                            <!-- Nutrition cards will be dynamically generated -->
+                        </div>
+                        
+                        <div class="add-new-section">
+                            <h3>Add New Nutrition</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nutritionName">Nutrition Name</label>
+                                    <input type="text" id="nutritionName" class="form-control" placeholder="e.g., Nitrogen Fertilizer">
+                                </div>
+                                <div class="form-group">
+                                    <label for="nutritionUse">Use/Purpose</label>
+                                    <input type="text" id="nutritionUse" class="form-control" placeholder="e.g., Promotes leaf growth">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nutritionApplication">Application</label>
+                                    <input type="text" id="nutritionApplication" class="form-control" placeholder="e.g., During early growth stage">
+                                </div>
+                                <div class="form-group">
+                                    <label for="nutritionPrice">Price (₹)</label>
+                                    <input type="text" id="nutritionPrice" class="form-control" placeholder="e.g., 2,500 per 50kg">
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" id="addNutritionBtn">Add Nutrition</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disease Detection Tab -->
+                <div class="tab-pane" id="disease">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Instant Plant Disease Detection</div>
+                        </div>
+                        <p>Upload an image of your plant to detect diseases and get treatment recommendations.</p>
+                        
+                        <div class="disease-detection">
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <h3>Upload Plant Image</h3>
+                                <p>Click here or drag and drop an image of your plant</p>
+                                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                            </div>
+                            
+                            <div class="progress-bar">
+                                <div class="progress" id="progressBar"></div>
+                            </div>
+                            
+                            <button class="btn" id="analyzeBtn" style="display: none;">Analyze Image</button>
+                            
+                            <div id="diseaseResult" style="display: none; margin-top: 30px;">
+                                <h3>Analysis Result</h3>
+                                <p>Your plant appears to be healthy with no signs of disease.</p>
+                                <div style="background-color: #e8f5e9; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                    <h4>Preventive Measures</h4>
+                                    <ul style="text-align: left; margin-top: 10px;">
+                                        <li>Ensure proper spacing between plants for air circulation</li>
+                                        <li>Water at the base of plants to avoid wet foliage</li>
+                                        <li>Rotate crops annually to prevent soil-borne diseases</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>FarmAssist Pro &copy; 2023 - Your Digital Farming Companion</p>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                appName: "FarmAssist Pro",
+                tagline: "Your Digital Farming Assistant",
+                login: "Login",
+                username: "Username",
+                password: "Password",
+                aiAssistant: "AI Assistant",
+                loanOptions: "Loan Options",
+                expenditureProfit: "Expenditure & Profit",
+                weatherPrediction: "Weather Prediction",
+                customers: "Customers",
+                nutrition: "Nutrition",
+                diseaseDetection: "Disease Detection",
+                welcomeMessage: "Hello! I'm your farming assistant. How can I help you today?",
+                plantRecommendation: "Best crops for my soil",
+                waterManagement: "Water management tips",
+                growthPlan: "Step-by-step growth plan",
+                pestControl: "Pest control methods",
+                fertilizer: "Fertilizer recommendations",
+                placeholder: "Type your question here...",
+                send: "Send"
+            },
+            ta: {
+                appName: "பண்ணை உதவி நிபுணர்",
+                tagline: "உங்கள் டிஜிட்டல் விவசாய உதவியாளர்",
+                login: "உள்நுழைக",
+                username: "பயனர்பெயர்",
+                password: "கடவுச்சொல்",
+                aiAssistant: "AI உதவியாளர்",
+                loanOptions: "கடன் விருப்பங்கள்",
+                expenditureProfit: "செலவு & லாபம்",
+                weatherPrediction: "வானிலை கணிப்பு",
+                customers: "வாடிக்கையாளர்கள்",
+                nutrition: "ஊட்டச்சத்து",
+                diseaseDetection: "நோய் கண்டறிதல்",
+                welcomeMessage: "வணக்கம்! நான் உங்கள் விவசாய உதவியாளர். இன்று நான் உங்களுக்கு எவ்வாறு உதவ முடியும்?",
+                plantRecommendation: "என் மண்ணுக்கு சிறந்த பயிர்கள்",
+                waterManagement: "நீர் மேலாண்மை உதவிக்குறிப்புகள்",
+                growthPlan: "படிப்படியான வளர்ச்சி திட்டம்",
+                pestControl: "பூச்சி கட்டுப்பாட்டு முறைகள்",
+                fertilizer: "உர பரிந்துரைகள்",
+                placeholder: "உங்கள் கேள்வியை இங்கே தட்டச்சு செய்யவும்...",
+                send: "அனுப்புக"
+            },
+            hi: {
+                appName: "फार्मअसिस्ट प्रो",
+                tagline: "आपका डिजिटल खेती सहायक",
+                login: "लॉग इन करें",
+                username: "उपयोगकर्ता नाम",
+                password: "पासवर्ड",
+                aiAssistant: "एआई सहायक",
+                loanOptions: "ऋण विकल्प",
+                expenditureProfit: "व्यय और लाभ",
+                weatherPrediction: "मौसम पूर्वानुमान",
+                customers: "ग्राहक",
+                nutrition: "पोषण",
+                diseaseDetection: "रोग पहचान",
+                welcomeMessage: "नमस्ते! मैं आपका कृषि सहायक हूं। आज मैं आपकी कैसे मदद कर सकता हूं?",
+                plantRecommendation: "मेरी मिट्टी के लिए सर्वोत्तम फसलें",
+                waterManagement: "जल प्रबंधन युक्तियाँ",
+                growthPlan: "चरण-दर-चरण विकास योजना",
+                pestControl: "कीट नियंत्रण विधियाँ",
+                fertilizer: "उर्वरक सिफारिशें",
+                placeholder: "अपना प्रश्न यहाँ टाइप करें...",
+                send: "भेजें"
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // Data for different crops
+        const cropData = {
+            wheat: {
+                expenditure: 85000,
+                profit: 185000,
+                netProfit: 100000
+            },
+            rice: {
+                expenditure: 120000,
+                profit: 350000,
+                netProfit: 230000
+            },
+            corn: {
+                expenditure: 95000,
+                profit: 220000,
+                netProfit: 125000
+            },
+            soybean: {
+                expenditure: 80000,
+                profit: 180000,
+                netProfit: 100000
+            },
+            cotton: {
+                expenditure: 150000,
+                profit: 320000,
+                netProfit: 170000
+            }
+        };
+
+        // Loan data
+        const loanData = [
+            {
+                id: 1,
+                type: "Government Crop Loan",
+                interest: "4% per annum",
+                amount: "₹5,00,000",
+                repayment: "5 years",
+                crops: "Wheat, Rice, Corn"
+            },
+            {
+                id: 2,
+                type: "Private Bank Agri-Loan",
+                interest: "7% per annum",
+                amount: "₹10,00,000",
+                repayment: "7 years",
+                crops: "All crops"
+            },
+            {
+                id: 3,
+                type: "Equipment Financing",
+                interest: "6% per annum",
+                amount: "₹7,50,000",
+                repayment: "3 years",
+                crops: "Farm machinery"
+            },
+            {
+                id: 4,
+                type: "Organic Farming Loan",
+                interest: "3% per annum",
+                amount: "₹3,00,000",
+                repayment: "4 years",
+                crops: "Organic crops"
+            }
+        ];
+
+        // Customer data
+        let customerData = [
+            {
+                id: 1,
+                name: "Green Grocers Inc.",
+                interests: "Organic Vegetables",
+                budget: "₹5,00,000 - ₹10,00,000"
+            },
+            {
+                id: 2,
+                name: "Fresh Foods Market",
+                interests: "Fruits & Grains",
+                budget: "₹8,00,000 - ₹15,00,000"
+            },
+            {
+                id: 3,
+                name: "Local Restaurants Assoc.",
+                interests: "Fresh Produce",
+                budget: "₹3,00,000 - ₹7,00,000"
+            }
+        ];
+
+        // Nutrition data
+        let nutritionData = [
+            {
+                id: 1,
+                name: "Nitrogen Fertilizer",
+                use: "Promotes leaf growth",
+                application: "During early growth stage",
+                price: "₹2,500 per 50kg bag"
+            },
+            {
+                id: 2,
+                name: "Phosphorus Fertilizer",
+                use: "Supports root development",
+                application: "Before planting",
+                price: "₹3,000 per 50kg bag"
+            },
+            {
+                id: 3,
+                name: "Potassium Fertilizer",
+                use: "Improves overall plant health",
+                application: "Throughout growth cycle",
+                price: "₹2,800 per 50kg bag"
+            },
+            {
+                id: 4,
+                name: "Calcium Fertilizer",
+                use: "Strengthens cell walls",
+                application: "During fruiting stage",
+                price: "₹3,200 per 50kg bag"
+            },
+            {
+                id: 5,
+                name: "Magnesium Fertilizer",
+                use: "Essential for photosynthesis",
+                application: "As needed based on soil test",
+                price: "₹2,700 per 50kg bag"
+            },
+            {
+                id: 6,
+                name: "Sulfur Fertilizer",
+                use: "Protein synthesis",
+                application: "Before planting",
+                price: "₹2,600 per 50kg bag"
+            },
+            {
+                id: 7,
+                name: "Zinc Fertilizer",
+                use: "Enzyme activation",
+                application: "Seed treatment or soil application",
+                price: "₹4,500 per 50kg bag"
+            },
+            {
+                id: 8,
+                name: "Iron Fertilizer",
+                use: "Chlorophyll formation",
+                application: "Foliar spray",
+                price: "₹5,000 per 50kg bag"
+            },
+            {
+                id: 9,
+                name: "Manganese Fertilizer",
+                use: "Photosynthesis and nitrogen metabolism",
+                application: "Soil application",
+                price: "₹4,200 per 50kg bag"
+            },
+            {
+                id: 10,
+                name: "Boron Fertilizer",
+                use: "Cell wall formation",
+                application: "Foliar spray during flowering",
+                price: "₹4,800 per 50kg bag"
+            }
+        ];
+
+        // Initialize the app
+        function initApp() {
+            renderLoanOptions();
+            renderCustomers();
+            renderNutrition();
+        }
+
+        // Render loan options
+        function renderLoanOptions() {
+            const container = document.getElementById('loanOptionsContainer');
+            container.innerHTML = '';
+            
+            loanData.forEach(loan => {
+                const loanCard = document.createElement('div');
+                loanCard.className = 'loan-card';
+                loanCard.innerHTML = `
+                    <button class="edit-btn" data-id="${loan.id}"><i class="fas fa-edit"></i></button>
+                    <div class="loan-type">${loan.type}</div>
+                    <div class="loan-details">
+                        <p><strong>Interest Rate:</strong> ${loan.interest}</p>
+                        <p><strong>Max Amount:</strong> ${loan.amount}</p>
+                        <p><strong>Repayment:</strong> ${loan.repayment}</p>
+                        <p><strong>Suitable For:</strong> ${loan.crops}</p>
+                    </div>
+                `;
+                container.appendChild(loanCard);
+            });
+            
+            // Add edit functionality
+            document.querySelectorAll('.loan-card .edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const loanId = parseInt(this.getAttribute('data-id'));
+                    editLoan(loanId);
+                });
+            });
+        }
+
+        // Edit loan function
+        function editLoan(loanId) {
+            const loan = loanData.find(l => l.id === loanId);
+            if (!loan) return;
+            
+            const newAmount = prompt(`Enter new maximum amount for ${loan.type}:`, loan.amount);
+            if (newAmount) {
+                loan.amount = newAmount;
+                renderLoanOptions();
+            }
+        }
+
+        // Render customers
+        function renderCustomers() {
+            const container = document.getElementById('customerList');
+            container.innerHTML = '';
+            
+            customerData.forEach(customer => {
+                const customerCard = document.createElement('div');
+                customerCard.className = 'customer-card';
+                customerCard.innerHTML = `
+                    <div class="customer-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="customer-details">
+                        <div class="customer-name">${customer.name}</div>
+                        <div class="customer-interests">Interested in: ${customer.interests}</div>
+                        <div class="customer-budget">Budget: ${customer.budget}</div>
+                    </div>
+                `;
+                container.appendChild(customerCard);
+            });
+        }
+
+        // Render nutrition
+        function renderNutrition() {
+            const container = document.getElementById('nutritionList');
+            container.innerHTML = '';
+            
+            nutritionData.forEach(nutrition => {
+                const nutritionCard = document.createElement('div');
+                nutritionCard.className = 'nutrition-card';
+                nutritionCard.innerHTML = `
+                    <button class="edit-btn" data-id="${nutrition.id}"><i class="fas fa-edit"></i></button>
+                    <div class="nutrition-name">${nutrition.name}</div>
+                    <div class="nutrition-details">
+                        <p><strong>Use:</strong> ${nutrition.use}</p>
+                        <p><strong>Application:</strong> ${nutrition.application}</p>
+                        <p><strong>Price:</strong> ${nutrition.price}</p>
+                    </div>
+                `;
+                container.appendChild(nutritionCard);
+            });
+            
+            // Add edit functionality
+            document.querySelectorAll('.nutrition-card .edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nutritionId = parseInt(this.getAttribute('data-id'));
+                    editNutrition(nutritionId);
+                });
+            });
+        }
+
+        // Edit nutrition function
+        function editNutrition(nutritionId) {
+            const nutrition = nutritionData.find(n => n.id === nutritionId);
+            if (!nutrition) return;
+            
+            const newPrice = prompt(`Enter new price for ${nutrition.name}:`, nutrition.price);
+            if (newPrice) {
+                nutrition.price = newPrice;
+                renderNutrition();
+            }
+        }
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            initApp();
+        });
+
+        // Language selector
+        const langButtons = document.querySelectorAll('.lang-btn');
+        langButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update language
+                currentLang = this.getAttribute('data-lang');
+                updateLanguage(currentLang);
+            });
+        });
+
+        // Update language function
+        function updateLanguage(lang) {
+            const t = translations[lang];
+            
+            // Update login page
+            document.querySelector('.logo h1').textContent = t.appName;
+            document.querySelector('.logo p').textContent = t.tagline;
+            document.querySelector('label[for="username"]').textContent = t.username;
+            document.querySelector('label[for="password"]').textContent = t.password;
+            document.querySelector('.btn').textContent = t.login;
+            
+            // Update dashboard
+            document.querySelectorAll('.nav-tab[data-tab="ai-assistant"]').forEach(el => el.textContent = t.aiAssistant);
+            document.querySelectorAll('.nav-tab[data-tab="loan-options"]').forEach(el => el.textContent = t.loanOptions);
+            document.querySelectorAll('.nav-tab[data-tab="expenditure"]').forEach(el => el.textContent = t.expenditureProfit);
+            document.querySelectorAll('.nav-tab[data-tab="weather"]').forEach(el => el.textContent = t.weatherPrediction);
+            document.querySelectorAll('.nav-tab[data-tab="customers"]').forEach(el => el.textContent = t.customers);
+            document.querySelectorAll('.nav-tab[data-tab="nutrition"]').forEach(el => el.textContent = t.nutrition);
+            document.querySelectorAll('.nav-tab[data-tab="disease"]').forEach(el => el.textContent = t.diseaseDetection);
+            
+            // Update chatbot
+            document.querySelector('.quick-action-btn[data-question="plant-recommendation"]').textContent = t.plantRecommendation;
+            document.querySelector('.quick-action-btn[data-question="water-management"]').textContent = t.waterManagement;
+            document.querySelector('.quick-action-btn[data-question="growth-plan"]').textContent = t.growthPlan;
+            document.querySelector('.quick-action-btn[data-question="pest-control"]').textContent = t.pestControl;
+            document.querySelector('.quick-action-btn[data-question="fertilizer"]').textContent = t.fertilizer;
+            document.getElementById('chatInput').placeholder = t.placeholder;
+            
+            // Update welcome message if it's the first message
+            const chatMessages = document.getElementById('chatMessages');
+            if (chatMessages.children.length === 1) {
+                chatMessages.innerHTML = `<div class="message bot-message">${t.welcomeMessage}</div>`;
+            }
+        }
+
+        // Tab switching functionality
+        const tabs = document.querySelectorAll('.nav-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab panes
+                const panes = document.querySelectorAll('.tab-pane');
+                panes.forEach(pane => pane.classList.remove('active'));
+                
+                // Show the selected tab pane
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Chatbot functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+        
+        // AI Responses based on question type
+        const aiResponses = {
+            'plant-recommendation': {
+                en: "Based on your location and soil type (clay loam), I recommend growing <strong>rice</strong> and <strong>sugarcane</strong>. These crops are well-suited to your region's climate and soil conditions. Rice requires consistent water supply, while sugarcane grows well in tropical climates with good rainfall.",
+                ta: "உங்கள் இடம் மற்றும் மண் வகை (களிமண் லோம்) ஆகியவற்றின் அடிப்படையில், <strong>நெல்</strong> மற்றும் <strong>கரும்பு</strong> வளர்ப்பதை நான் பரிந்துரைக்கிறேன். இந்த பயிர்கள் உங்கள் பிராந்தியத்தின் காலநிலை மற்றும் மண் நிலைமைகளுக்கு ஏற்றவை. நெல்லுக்கு தொடர்ச்சியான நீர் வ supply பத்து தேவை, அதேசமயம் கரும்பு நல்ல மழையுடன் கூடிய வெப்பமண்டல காலநிலையில் நன்றாக வளரும்.",
+                hi: "आपके स्थान और मिट्टी के प्रकार (चिकनी दोमट) के आधार पर, मैं <strong>धान</strong> और <strong>गन्ना</strong> उगाने की सलाह देता हूं। ये फसलें आपके क्षेत्र की जलवायु और मिट्टी की स्थितियों के लिए उपयुक्त हैं। धान के लिए लगातार पानी की आपूर्ति की आवश्यकता होती है, जबकि गन्ना अच्छी बारिश वाली उष्णकटिबंधीय जलवायु में अच्छी तरह से बढ़ता है।"
+            },
+            'water-management': {
+                en: "For efficient water management, I recommend:<br>1. Use drip irrigation to save up to 30% water<br>2. Water early in the morning to reduce evaporation<br>3. Install rainwater harvesting system<br>4. Monitor soil moisture regularly<br>5. Mulch around plants to retain soil moisture",
+                ta: "திறமையான நீர் மேலாண்மைக்கு, நான் பரிந்துரைக்கிறேன்:<br>1. 30% வரை நீரைச் சேமிக்க துளி நீர்ப்பாசனத்தைப் பயன்படுத்தவும்<br>2> ஆவியாதலைக் குறைக்க காலையில் விரைவில் நீரைப் பயன்படுத்தவும்<br>3. மழைநீர் அறுவடை அமைப்பை நிறுவவும்<br>4. மண்ணின் ஈரப்பதத்தை தவறாமல் கண்காணிக்கவும்<br>5. மண்ணின் ஈரப்பதத்தைத் தக்கவைக்க தாவரங்களைச் சுற்றி மல்ச் செய்யவும்",
+                hi: "कुशल जल प्रबंधन के लिए, मैं अनुशंसा करता हूं:<br>1. 30% तक पानी बचाने के लिए ड्रिप सिंचाई का उपयोग करें<br>2. वाष्पीकरण को कम करने के लिए सुबह जल्दी पानी दें<br>3. वर्षा जल संचयन प्रणाली स्थापित करें<br>4. मिट्टी की नमी की नियमित निगरानी करें<br>5. मिट्टी की नमी बनाए रखने के लिए पौधों के चारों ओर मल्च लगाएं"
+            },
+            'growth-plan': {
+                en: "Here's a step-by-step growth plan for rice:<br>1. <strong>Week 1-2:</strong> Land preparation and sowing<br>2. <strong>Week 3-6:</strong> Seedling stage - ensure proper water level<br>3. <strong>Week 7-12:</strong> Vegetative stage - apply nitrogen fertilizer<br>4. <strong>Week 13-16:</strong> Reproductive stage - critical for yield<br>5. <strong>Week 17-20:</strong> Ripening stage - reduce watering<br>6. <strong>Week 21:</strong> Harvest when grains are golden yellow",
+                ta: "நெல்லுக்கான படிப்படியான வளர்ச்சி திட்டம் இங்கே:<br>1. <strong>வாரம் 1-2:</strong> நிலம் தயாரித்தல் மற்றும் விதைத்தல்<br>2. <strong>வாரம் 3-6:</strong> நாற்று நிலை - சரியான நீர் மட்டத்தை உறுதிப்படுத்தவும்<br>3. <strong>வாரம் 7-12:</strong> தாவர நிலை - நைட்ரஜன் உரத்தைப் பயன்படுத்தவும்<br>4. <strong>வாரம் 13-16:</strong> இனப்பெருக்க நிலை - மகசூலுக்கு முக்கியமானது<br>5. <strong>வாரம் 17-20:</strong> பக்குவமடைதல் நிலை - நீர்ப்பாசனத்தைக் குறைக்கவும்<br>6. <strong>வாரம் 21:</strong> தானியங்கள் பொன்னிற மஞ்சள் நிறமாக இருக்கும் போது அறுவடை செய்யுங்கள்",
+                hi: "यहाँ चावल के लिए चरण-दर-चरण विकास योजना है:<br>1. <strong>सप्ताह 1-2:</strong> भूमि की तैयारी और बुवाई<br>2. <strong>सप्ताह 3-6:</strong> अंकुर अवस्था - उचित जल स्तर सुनिश्चित करें<br>3. <strong>सप्ताह 7-12:</strong> वानस्पतिक अवस्था - नाइट्रोजन उर्वरक लगाएं<br>4. <strong>सप्ताह 13-16:</strong> प्रजनन अवस्था - उपज के लिए महत्वपूर्ण<br>5. <strong>सप्ताह 17-20:</strong> पकने की अवस्था - पानी देना कम करें<br>6. <strong>सप्ताह 21:</strong> जब दाने सुनहरे पीले हो जाएं तो कटाई करें"
+            },
+            'pest-control': {
+                en: "For effective pest control:<br>1. Use neem-based pesticides as they're organic<br>2. Introduce beneficial insects like ladybugs<br>3. Practice crop rotation to break pest cycles<br>4. Remove and destroy infected plants<br>5. Use yellow sticky traps for flying insects",
+                ta: "திறம்பட்ட பூச்சி கட்டுப்பாட்டிற்கு:<br>1. நீம் அடிப்படையிலான பூச்சிக்கொல்லிகளை கரிமத்தன்மை இருப்பதால் பயன்படுத்தவும்<br>2. லேடிபக்ஸ் போன்ற பயனுள்ள பூச்சிகளை அறிமுகப்படுத்தவும்<br>3. பூச்சி சுழற்சிகளை உடைக்க பயிர் சுழற்சியைப் பயிற்சி செய்யுங்கள்<br>4. பாதிக்கப்பட்ட தாவரங்களை அகற்றி அழிக்கவும்<br>5. பறக்கும் பூச்சிகளுக்கு மஞ்சள் ஒட்டும் பொறிகளைப் பயன்படுத்தவும்",
+                hi: "प्रभावी कीट नियंत्रण के लिए:<br>1. नीम आधारित कीटनाशकों का उपयोग करें क्योंकि वे जैविक हैं<br>2. लेडीबग्स जैसे लाभकारी कीड़ों को पेश करें<br>3. कीट चक्रों को तोड़ने के लिए फसल रोटेशन का अभ्यास करें<br>4. संक्रमित पौधों को हटा दें और नष्ट कर दें<br>5. उड़ने वाले कीड़ों के लिए पीले चिपचिपे जाल का उपयोग करें"
+            },
+            'fertilizer': {
+                en: "Fertilizer recommendations for your crops:<br>1. <strong>Nitrogen (N):</strong> For leaf growth - apply during vegetative stage<br>2. <strong>Phosphorus (P):</strong> For root development - apply before planting<br>3. <strong>Potassium (K):</strong> For overall health - apply throughout growth<br>4. Use soil testing to determine exact requirements<br>5. Consider organic options like compost and manure",
+                ta: "உங்கள் பயிர்களுக்கு உர பரிந்துரைகள்:<br>1. <strong>நைட்ரஜன் (N):</strong> இலை வளர்ச்சிக்கு - தாவர நிலையில் பயன்படுத்தவும்<br>2. <strong>பாஸ்பரஸ் (P):</strong> ரூட் வளர்ச்சிக்கு - நடவு செய்வதற்கு முன் பயன்படுத்தவும்<br>3. <strong>பொட்டாசியம் (K):</strong> ஒட்டுமொத்த ஆரோக்கியத்திற்கு - வளர்ச்சி முழுவதும் பயன்படுத்தவும்<br>4. சரியான தேவைகளை தீர்மானிக்க மண் சோதனையைப் பயன்படுத்தவும்<br>5> கம்போஸ்ட் மற்றும் சாணம் போன்ற கரிம விருப்பங்களைக் கவனியுங்கள்",
+                hi: "आपकी फसलों के लिए उर्वरक सिफारिशें:<br>1. <strong>नाइट्रोजन (N):</strong> पत्ती की वृद्धि के लिए - वानस्पतिक अवस्था के दौरान लगाएं<br>2. <strong>फास्फोरस (P):</strong> जड़ विकास के लिए - रोपण से पहले लगाएं<br>3. <strong>पोटेशियम (K):</strong> समग्र स्वास्थ्य के लिए - पूरे विकास में लगाएं<br>4. सटीक आवश्यकताओं को निर्धारित करने के लिए मिट्टी परीक्षण का उपयोग करें<br>5. कम्पोस्ट और खाद जैसे जैविक विकल्पों पर विचार करें"
+            }
+        };
+
+        // Send message function
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (message === '') return;
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user-message';
+            userMessage.textContent = message;
+            chatMessages.appendChild(userMessage);
+            
+            // Clear input
+            chatInput.value = '';
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Simulate AI response after delay
+            setTimeout(() => {
+                let responseText = "I'm not sure how to help with that. Could you try asking about crop recommendations, water management, or fertilizer usage?";
+                
+                // Check for keywords in the message
+                const lowerMessage = message.toLowerCase();
+                if (lowerMessage.includes('crop') || lowerMessage.includes('plant')) {
+                    responseText = aiResponses['plant-recommendation'][currentLang];
+                } else if (lowerMessage.includes('water') || lowerMessage.includes('irrigation')) {
+                    responseText = aiResponses['water-management'][currentLang];
+                } else if (lowerMessage.includes('growth') || lowerMessage.includes('plan')) {
+                    responseText = aiResponses['growth-plan'][currentLang];
+                } else if (lowerMessage.includes('pest') || lowerMessage.includes('insect')) {
+                    responseText = aiResponses['pest-control'][currentLang];
+                } else if (lowerMessage.includes('fertilizer') || lowerMessage.includes('nutrient')) {
+                    responseText = aiResponses['fertilizer'][currentLang];
+                }
+                
+                // Add bot message
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot-message';
+                botMessage.innerHTML = responseText;
+                chatMessages.appendChild(botMessage);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+
+        // Send message on button click
+        sendMessage.addEventListener('click', sendChatMessage);
+
+        // Send message on Enter key
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        // Quick action buttons
+        document.querySelectorAll('.quick-action-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const questionType = this.getAttribute('data-question');
+                const response = aiResponses[questionType][currentLang];
+                
+                // Add user message (simulated)
+                const userMessage = document.createElement('div');
+                userMessage.className = 'message user-message';
+                userMessage.textContent = this.textContent;
+                chatMessages.appendChild(userMessage);
+                
+                // Add bot response
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot-message';
+                botMessage.innerHTML = response;
+                chatMessages.appendChild(botMessage);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            });
+        });
+
+        // Disease detection functionality
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const progressBar = document.getElementById('progressBar');
+        const diseaseResult = document.getElementById('diseaseResult');
+
+        uploadArea.addEventListener('click', function() {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                analyzeBtn.style.display = 'block';
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">
+                        <i class="fas fa-check-circle" style="color: #4caf50;"></i>
+                    </div>
+                    <h3>Image Selected</h3>
+                    <p>Click "Analyze Image" to check for diseases</p>
+                `;
+            }
+        });
+
+        analyzeBtn.addEventListener('click', function() {
+            // Simulate analysis progress
+            let width = 0;
+            const interval = setInterval(function() {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    diseaseResult.style.display = 'block';
+                    analyzeBtn.style.display = 'none';
+                } else {
+                    width += 10;
+                    progressBar.style.width = width + '%';
+                }
+            }, 200);
+        });
+
+        // Crop selection for loan details
+        document.getElementById('crop-select').addEventListener('change', function() {
+            if (this.value) {
+                alert(`Loan details for ${this.value}:\n\nGovernment Loan: Up to ₹5,00,000 at 4% interest\nPrivate Bank Loan: Up to ₹7,50,000 at 7% interest\nSpecial subsidies available for this crop in your region.`);
+            }
+        });
+
+        // Crop selection for profit analysis
+        document.getElementById('crop-profit-select').addEventListener('change', function() {
+            const profitChart = document.getElementById('profit-chart');
+            const crop = this.value;
+            
+            if (crop && cropData[crop]) {
+                const data = cropData[crop];
+                profitChart.innerHTML = `
+                    <div style="text-align: center; width: 100%;">
+                        <h3>Profit Analysis for ${crop.charAt(0).toUpperCase() + crop.slice(1)}</h3>
+                        <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                            <div style="text-align: center;">
+                                <div style="background-color: #ff9800; color: white; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                                    Total Expenditure
+                                </div>
+                                <div style="font-size: 24px; font-weight: bold;">₹${data.expenditure.toLocaleString('en-IN')}</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="background-color: #4caf50; color: white; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                                    Expected Profit
+                                </div>
+                                <div style="font-size: 24px; font-weight: bold;">₹${data.profit.toLocaleString('en-IN')}</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <p>Net Profit: <strong style="color: #4caf50;">₹${data.netProfit.toLocaleString('en-IN')}</strong> per acre</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                profitChart.innerHTML = '<p>Select a crop to view expenditure and profit analysis</p>';
+            }
+        });
+
+        // Add new customer
+        document.getElementById('addCustomerBtn').addEventListener('click', function() {
+            const name = document.getElementById('customerName').value;
+            const interests = document.getElementById('customerInterest').value;
+            const budget = document.getElementById('customerBudget').value;
+            
+            if (name && interests && budget) {
+                const newCustomer = {
+                    id: customerData.length + 1,
+                    name: name,
+                    interests: interests,
+                    budget: budget
+                };
+                
+                customerData.push(newCustomer);
+                renderCustomers();
+                
+                // Clear form
+                document.getElementById('customerName').value = '';
+                document.getElementById('customerInterest').value = '';
+                document.getElementById('customerBudget').value = '';
+                document.getElementById('customerImage').value = '';
+                
+                alert('New customer added successfully!');
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+
+        // Add new nutrition
+        document.getElementById('addNutritionBtn').addEventListener('click', function() {
+            const name = document.getElementById('nutritionName').value;
+            const use = document.getElementById('nutritionUse').value;
+            const application = document.getElementById('nutritionApplication').value;
+            const price = document.getElementById('nutritionPrice').value;
+            
+            if (name && use && application && price) {
+                const newNutrition = {
+                    id: nutritionData.length + 1,
+                    name: name,
+                    use: use,
+                    application: application,
+                    price: price
+                };
+                
+                nutritionData.push(newNutrition);
+                renderNutrition();
+                
+                // Clear form
+                document.getElementById('nutritionName').value = '';
+                document.getElementById('nutritionUse').value = '';
+                document.getElementById('nutritionApplication').value = '';
+                document.getElementById('nutritionPrice').value = '';
+                
+                alert('New nutrition added successfully!');
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+    </script>
+</body>
+</html>
